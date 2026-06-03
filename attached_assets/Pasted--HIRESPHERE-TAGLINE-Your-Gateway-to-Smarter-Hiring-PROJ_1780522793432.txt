@@ -1,0 +1,682 @@
+# HIRESPHERE
+
+## TAGLINE
+
+Your Gateway to Smarter Hiring
+
+---
+
+# PROJECT OVERVIEW
+
+Build a complete production-quality full-stack web application called **HireSphere**, a modern web-based Job Portal System developed as a final-year B.Eng Software Engineering project.
+
+This is NOT a prototype, template, demo, CRUD tutorial, MVP, student project, or AI-generated mock application.
+
+Build a fully functional, scalable, secure, professional recruitment platform similar in quality to LinkedIn Jobs, Indeed, and Glassdoor.
+
+The project title is:
+
+Development and Enhancement of a Job Portal System
+
+The software product name is:
+
+HireSphere
+
+The platform must support:
+
+* Job Seekers
+* Recruiters
+* Administrators
+
+The application must be fully integrated from frontend to backend to database.
+
+Every action performed by one user must immediately reflect throughout the system.
+
+---
+
+# TECH STACK (MANDATORY)
+
+Frontend
+
+* React 19
+* TypeScript
+* Vite
+* React Router
+* TanStack Query
+* Axios
+* React Hook Form
+* Zod Validation
+* TailwindCSS
+* Shadcn UI
+* Framer Motion
+* Lucide Icons
+
+Backend
+
+* Node.js
+* Express.js
+* TypeScript
+
+Database
+
+* MongoDB Atlas
+* Mongoose ODM
+
+Authentication
+
+* JWT Authentication
+* Refresh Tokens
+* bcrypt Password Hashing
+* Role-Based Access Control
+
+File Uploads
+
+* Cloudinary
+
+Email
+
+* Nodemailer
+
+Analytics
+
+* Recharts
+
+Deployment Ready
+
+* Frontend → Vercel
+* Backend → Railway or Render
+* Database → MongoDB Atlas
+
+---
+
+# ARCHITECTURE REQUIREMENTS
+
+Create clean enterprise-level architecture.
+
+Project Structure:
+
+frontend/
+backend/
+
+Backend Structure:
+
+backend/
+├── controllers
+├── routes
+├── middleware
+├── services
+├── models
+├── validators
+├── utilities
+├── config
+├── database
+├── types
+
+Frontend Structure:
+
+frontend/src/
+├── pages
+├── layouts
+├── components
+├── hooks
+├── services
+├── contexts
+├── features
+├── routes
+├── assets
+├── utils
+
+Ensure folders are visible and easy to navigate inside Replit.
+
+---
+
+# BRANDING
+
+Application Name:
+
+HireSphere
+
+Tagline:
+
+Your Gateway to Smarter Hiring
+
+Brand Colors:
+
+Primary:
+#2563EB
+
+Secondary:
+#0F172A
+
+Accent:
+#14B8A6
+
+Background:
+#F8FAFC
+
+Create a premium SVG logo.
+
+Requirements:
+
+* Professional
+* Modern
+* Corporate
+* Scalable
+
+Navbar Requirements:
+
+* Large readable logo
+* Remove text beside logo
+* Logo must be clearly visible
+* Responsive on mobile and desktop
+
+---
+
+# CONTACT INFORMATION
+
+Use throughout the application:
+
+Email:
+[nkokojoel2@gmail.com](mailto:nkokojoel2@gmail.com)
+
+Phone:
++237654801108
+
+Location:
+Cameroon
+
+Display on:
+
+* Contact Page
+* Footer
+* Contact Cards
+* Support Section
+
+---
+
+# USER ROLES
+
+1. Job Seeker
+2. Recruiter
+3. Administrator
+
+---
+
+# AUTHENTICATION
+
+Job Seekers
+
+* Register
+* Login
+* Logout
+* Forgot Password
+* Reset Password
+
+Recruiters
+
+* Register Company Account
+* Login
+* Password Recovery
+
+Administrators
+
+Create default admin account.
+
+Admin Route:
+
+/admin
+
+Default Admin Password:
+
+1234
+
+Create admin automatically if not existing.
+
+Admin login must work immediately after deployment.
+
+---
+
+# JOB SEEKER FEATURES
+
+Profile:
+
+* Full Name
+* Email
+* Phone
+* Location
+* Skills
+* Education
+* Experience
+* Bio
+* Resume Upload
+* Profile Picture
+
+Resume Requirements:
+
+* PDF ONLY
+* Upload PDF
+* Replace PDF
+* Validate file type
+* Save URL in database
+* Show upload success
+
+Dashboard:
+
+* Profile Completion
+* Applications Count
+* Saved Jobs Count
+* Notifications
+* Recent Activity
+
+Jobs:
+
+* Search
+* Filter
+* Save
+* Apply
+* Withdraw Application
+
+Applications:
+
+* Track Status
+* Recruiter Feedback
+* Timeline
+
+---
+
+# RECRUITER FEATURES
+
+Company Profile:
+
+* Company Name
+* Logo
+* Description
+* Website
+* Industry
+
+Dashboard:
+
+* Active Jobs
+* Closed Jobs
+* Applications
+* Analytics
+
+Job Management:
+
+* Create Job
+* Edit Job
+* Delete Job
+* Close Job
+* Reopen Job
+
+Applicants:
+
+* View
+* Search
+* Filter
+* Shortlist
+* Reject
+* Schedule Interview
+* Change Status
+
+---
+
+# ADMIN FEATURES
+
+Admin Route:
+
+/admin
+
+Dashboard:
+
+* Total Users
+* Total Recruiters
+* Total Jobs
+* Total Applications
+* Analytics
+
+Management:
+
+* Users
+* Recruiters
+* Jobs
+* Reports
+* Monitoring
+
+Admin Actions:
+
+* Suspend User
+* Activate User
+* Delete User
+* Moderate Jobs
+
+---
+
+# DATABASE DESIGN
+
+Collections:
+
+Users
+Companies
+Jobs
+Applications
+Notifications
+
+Users:
+
+* name
+* email
+* password
+* role
+* phone
+* skills
+* education
+* experience
+* resumeUrl
+* profilePicture
+* createdAt
+
+Companies:
+
+* recruiterId
+* companyName
+* logo
+* description
+* website
+* industry
+
+Jobs:
+
+* recruiterId
+* companyId
+* title
+* description
+* requirements
+* salary
+* location
+* category
+* employmentType
+* deadline
+* status
+
+Applications:
+
+* jobId
+* applicantId
+* resumeUrl
+* coverLetter
+* status
+* recruiterFeedback
+
+Notifications:
+
+* userId
+* title
+* message
+* readStatus
+
+---
+
+# FULL SYSTEM INTEGRATION
+
+This is mandatory.
+
+Example Workflow:
+
+Job Seeker applies for job
+
+System must:
+
+1. Save application
+2. Update database
+3. Notify recruiter
+4. Show applicant in recruiter dashboard
+5. Increase application count
+6. Update analytics
+
+Recruiter shortlists candidate
+
+System must:
+
+1. Update database
+2. Update status
+3. Notify applicant
+4. Reflect on applicant dashboard
+
+Recruiter rejects candidate
+
+System must:
+
+1. Update database
+2. Notify applicant
+3. Update application status
+
+Admin suspends account
+
+System must:
+
+1. Update database
+2. Restrict login
+3. Reflect everywhere
+
+Every action must trigger corresponding updates.
+
+No fake buttons.
+
+No mock actions.
+
+No placeholder functionality.
+
+---
+
+# REQUIRED ROUTES
+
+PUBLIC
+
+/
+/jobs
+/jobs/:id
+/companies
+/company/:id
+/about
+/contact
+/login
+/register
+
+JOB SEEKER
+
+/dashboard
+/profile
+/applications
+/saved-jobs
+/notifications
+/settings
+
+RECRUITER
+
+/recruiter/dashboard
+/recruiter/jobs
+/recruiter/create-job
+/recruiter/applicants
+/recruiter/analytics
+/recruiter/settings
+
+ADMIN
+
+/admin
+/admin/users
+/admin/recruiters
+/admin/jobs
+/admin/reports
+
+Every route must exist.
+
+No broken routes.
+
+No 404 errors.
+
+Audit every route before completion.
+
+---
+
+# HOMEPAGE DESIGN
+
+Build a premium landing page.
+
+Sections:
+
+* Hero
+* Search Jobs
+* Statistics
+* Featured Jobs
+* Top Companies
+* How HireSphere Works
+* Testimonials
+* Call To Action
+* Footer
+
+Statistics Section:
+
+* Active Jobs
+* Companies
+* Professionals
+* Applications
+
+Animate counters.
+
+---
+
+# UI/UX REQUIREMENTS
+
+Must look like:
+
+* LinkedIn Jobs
+* Indeed
+* Glassdoor
+* Stripe
+* Linear
+
+Must NOT look like:
+
+* Student Project
+* Bootstrap Template
+* CRUD Demo
+* AI-Generated Layout
+
+Requirements:
+
+* Professional Typography
+* Responsive Design
+* Dark Mode
+* Accessibility
+* Clean Navigation
+* Smooth Animations
+* Premium Visual Hierarchy
+
+---
+
+# ADVANCED UX
+
+Add:
+
+* Skeleton Loading States
+* Toast Notifications
+* Empty States
+* Success Messages
+* Error States
+* Framer Motion Animations
+* Hover Effects
+* Smooth Page Transitions
+
+Fix mobile menu issue:
+
+Only one close button.
+
+Remove duplicate close icon.
+
+Ensure proper functionality.
+
+---
+
+# DATA
+
+Generate realistic seed data.
+
+Include:
+
+* 50 Jobs
+* 20 Companies
+* 100 Applicants
+* Recruiters
+* Admin User
+
+No lorem ipsum.
+
+No placeholders.
+
+Use realistic recruitment content.
+
+---
+
+# SECURITY
+
+Implement:
+
+* JWT
+* Refresh Tokens
+* bcrypt
+* Protected Routes
+* Role Middleware
+* Input Validation
+* Rate Limiting
+* HTTPS-ready Configuration
+
+Job Seekers cannot access recruiter/admin pages.
+
+Recruiters cannot access admin pages.
+
+Admins can access everything.
+
+---
+
+# FINAL QUALITY ASSURANCE
+
+Before considering the project complete:
+
+Perform full system audit.
+
+Verify:
+
+* Frontend
+* Backend
+* Database
+* Authentication
+* APIs
+* Uploads
+* Notifications
+* Analytics
+* Routes
+
+Fix all:
+
+* 404 errors
+* Broken links
+* Console errors
+* API errors
+* Validation errors
+* Navigation issues
+
+Generate a final implementation report showing:
+
+1. Folder Structure
+2. Routes Created
+3. APIs Created
+4. Database Models
+5. Authentication Flow
+6. Admin Access
+7. Recruiter Access
+8. Job Seeker Access
+9. Seed Data Created
+10. Bugs Fixed
+
+Do not stop development until every requirement above has been implemented and verified.
