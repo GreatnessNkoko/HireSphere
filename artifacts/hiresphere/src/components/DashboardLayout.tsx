@@ -66,7 +66,7 @@ export default function DashboardLayout({ children }: Props) {
         <motion.aside
           animate={{ width: collapsed ? 64 : 240 }}
           transition={{ duration: 0.2 }}
-          className="min-h-[calc(100vh-64px)] bg-sidebar text-sidebar-foreground flex flex-col py-4 overflow-hidden flex-shrink-0 relative"
+          className="min-h-[calc(100vh-80px)] bg-sidebar text-sidebar-foreground flex flex-col py-4 overflow-hidden flex-shrink-0 relative"
         >
           <div className="flex-1 space-y-1 px-2">
             {nav.map(item => {
