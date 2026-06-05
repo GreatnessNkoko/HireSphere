@@ -28,6 +28,7 @@ import RecruiterJobs from "@/pages/recruiter/RecruiterJobs";
 import CreateJob from "@/pages/recruiter/CreateJob";
 import Applicants from "@/pages/recruiter/Applicants";
 import CompanyProfile from "@/pages/recruiter/CompanyProfile";
+import EditJob from "@/pages/recruiter/EditJob";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminUsers from "@/pages/admin/AdminUsers";
 import AdminJobs from "@/pages/admin/AdminJobs";
@@ -102,6 +103,9 @@ function Router() {
       </Route>
       <Route path="/recruiter/create-job">
         <RequireAuth role="recruiter"><CreateJob /></RequireAuth>
+      </Route>
+      <Route path="/recruiter/edit-job/:id">
+        <RequireAuth role="recruiter"><EditJob /></RequireAuth>
       </Route>
       <Route path="/recruiter/applicants">
         <RequireAuth role="recruiter"><Applicants /></RequireAuth>

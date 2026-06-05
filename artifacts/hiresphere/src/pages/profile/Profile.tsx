@@ -29,6 +29,7 @@ export default function Profile() {
       phone: p?.phone ?? "",
       location: p?.location ?? "",
       bio: p?.bio ?? "",
+      resumeUrl: p?.resumeUrl ?? "",
       skills: [...(p?.skills ?? [])],
       education: (p?.education ?? []).map((e: any) => ({ ...e })),
       experience: (p?.experience ?? []).map((e: any) => ({ ...e })),
@@ -109,6 +110,24 @@ export default function Profile() {
                 <Textarea value={data?.bio ?? ""} onChange={e => setForm((x: any) => ({ ...x, bio: e.target.value }))} rows={3} className="mt-1" placeholder="Tell employers about yourself..." />
               ) : (
                 <p className="text-sm mt-1">{data?.bio || <span className="text-muted-foreground italic">No bio added</span>}</p>
+              )}
+            </div>
+            <div className="col-span-2">
+              <Label className="text-xs text-muted-foreground">Resume URL</Label>
+              {editing ? (
+                <Input
+                  type="url"
+                  value={data?.resumeUrl ?? ""}
+                  onChange={e => setForm((x: any) => ({ ...x, resumeUrl: e.target.value }))}
+                  className="mt-1"
+                  placeholder="https://drive.google.com/your-resume.pdf"
+                />
+              ) : (
+                <div className="mt-1">
+                  {data?.resumeUrl
+                    ? <a href={data.resumeUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline flex items-center gap-1">📄 View Resume</a>
+                    : <span className="text-sm text-muted-foreground italic">No resume uploaded</span>}
+                </div>
               )}
             </div>
           </div>

@@ -16,7 +16,7 @@ export default function AdminJobs() {
   const { data, isLoading, refetch } = useAdminListJobs({
     q: q || undefined,
     status: status as any || undefined,
-    page: String(page),
+    page: page,
   });
   const d = data as any;
 

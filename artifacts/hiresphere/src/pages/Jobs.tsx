@@ -31,7 +31,7 @@ export default function Jobs() {
     location: location || undefined,
     category: category || undefined,
     employmentType: employmentType as any || undefined,
-    page: String(page),
+    page: page,
   });
 
   const saveJob = useSaveJob();

@@ -11,7 +11,8 @@ export default function Settings() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPass, setShowPass] = useState(false);
+  const [showCurrent, setShowCurrent] = useState(false);
+  const [showNew, setShowNew] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -24,10 +25,10 @@ export default function Settings() {
     setLoading(true);
     try {
       const token = localStorage.getItem("hiresphere_token");
-      const res = await fetch("/api/auth/reset-password", {
+      const res = await fetch("/api/auth/change-password", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
-        body: JSON.stringify({ currentPassword, password: newPassword }),
+        body: JSON.stringify({ currentPassword, newPassword }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error ?? "Failed to update password"); return; }
@@ -65,22 +66,31 @@ export default function Settings() {
         </div>
 
         <div className="bg-white rounded-xl border p-5">
-          <h2 className="font-semibold mb-4">Change Password</h2>
+          <h2 className="font-semibold mb-1">Change Password</h2>
+          <p className="text-xs text-muted-foreground mb-4">Enter your current password and choose a new one.</p>
           <form onSubmit={handleChangePassword} className="space-y-3">
-            {[
-              { id: "newPassword", label: "New Password", value: newPassword, set: setNewPassword },
-              { id: "confirmPassword", label: "Confirm Password", value: confirmPassword, set: setConfirmPassword },
-            ].map(f => (
-              <div key={f.id}>
-                <Label htmlFor={f.id}>{f.label}</Label>
-                <div className="relative mt-1">
-                  <Input id={f.id} type={showPass ? "text" : "password"} value={f.value} onChange={e => f.set(e.target.value)} required className="pr-10" />
-                  <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
-                    {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
+            <div>
+              <Label htmlFor="currentPassword">Current Password</Label>
+              <div className="relative mt-1">
+                <Input id="currentPassword" type={showCurrent ? "text" : "password"} value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} required className="pr-10" autoComplete="current-password" />
+                <button type="button" onClick={() => setShowCurrent(!showCurrent)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                  {showCurrent ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
-            ))}
+            </div>
+            <div>
+              <Label htmlFor="newPassword">New Password</Label>
+              <div className="relative mt-1">
+                <Input id="newPassword" type={showNew ? "text" : "password"} value={newPassword} onChange={e => setNewPassword(e.target.value)} required className="pr-10" autoComplete="new-password" />
+                <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                  {showNew ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="confirmPassword">Confirm New Password</Label>
+              <Input id="confirmPassword" type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required className="mt-1" autoComplete="new-password" />
+            </div>
             {error && <p className="text-sm text-destructive bg-destructive/10 rounded-lg px-3 py-2">{error}</p>}
             {message && <p className="text-sm text-green-600 bg-green-50 rounded-lg px-3 py-2 flex items-center gap-1.5"><Check className="h-4 w-4" />{message}</p>}
             <Button type="submit" disabled={loading}>

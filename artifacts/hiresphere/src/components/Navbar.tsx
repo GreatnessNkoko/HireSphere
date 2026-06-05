@@ -49,7 +49,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href={BASE + "/"} className="flex items-center">
-            <img src={logoPath} alt="HireSphere" className="h-9 w-auto object-contain" />
+            <img src={logoPath} alt="HireSphere" className="h-11 w-auto object-contain" />
           </Link>
 
           {/* Desktop nav */}

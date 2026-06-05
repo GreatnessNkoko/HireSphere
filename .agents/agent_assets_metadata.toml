@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "WSVzTxsv0kFhgP_Bx4t1D"
+uri = "file://AUDIT_REPORT.md"
+type = "text"
+title = "HireSphere Implementation Audit Report"

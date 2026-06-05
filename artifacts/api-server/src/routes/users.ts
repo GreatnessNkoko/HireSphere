@@ -21,13 +21,14 @@ router.get("/users/profile", requireAuth, async (req, res): Promise<void> => {
 });
 
 router.patch("/users/profile", requireAuth, async (req, res): Promise<void> => {
-  const { name, phone, location, bio, skills, education, experience } = req.body;
+  const { name, phone, location, bio, skills, resumeUrl, education, experience } = req.body;
   const updates: Record<string, unknown> = {};
   if (name != null) updates.name = name;
   if (phone !== undefined) updates.phone = phone;
   if (location !== undefined) updates.location = location;
   if (bio !== undefined) updates.bio = bio;
   if (skills != null) updates.skills = skills;
+  if (resumeUrl !== undefined) updates.resumeUrl = resumeUrl;
 
   if (Object.keys(updates).length > 0) {
     await db.update(usersTable).set(updates).where(eq(usersTable.id, req.user!.id));

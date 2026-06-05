@@ -27,7 +27,7 @@ export default function AdminUsers() {
     q: q || undefined,
     role: role as any || undefined,
     status: status as any || undefined,
-    page: String(page),
+    page: page,
   });
   const d = data as any;
 

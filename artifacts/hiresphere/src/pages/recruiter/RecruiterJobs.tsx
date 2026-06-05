@@ -63,6 +63,11 @@ export default function RecruiterJobs() {
                         <Link href={`${BASE}/recruiter/applicants?jobId=${job.id}`}>
                           <Button variant="ghost" size="sm" className="text-xs"><Users className="h-3.5 w-3.5 mr-1" />Applicants</Button>
                         </Link>
+                        <Link href={`${BASE}/recruiter/edit-job/${job.id}`}>
+                          <button className="p-1.5 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
+                            <Pencil className="h-4 w-4" />
+                          </button>
+                        </Link>
                         <button
                           onClick={() => handleToggle(job.id, job.status)}
                           className="p-1.5 rounded-md hover:bg-muted transition-colors text-muted-foreground"

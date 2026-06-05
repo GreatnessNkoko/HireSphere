@@ -24,7 +24,7 @@ export default function Applicants() {
   const { data: jobs } = useListRecruiterJobs();
   const { data: applicants, isLoading, refetch } = useListJobApplicants(
     selectedJobId ? Number(selectedJobId) : 0,
-    { query: { enabled: !!selectedJobId && selectedJobId !== "0" } }
+    { query: { enabled: !!selectedJobId && selectedJobId !== "0" } as any }
   );
   const updateStatus = useUpdateApplicationStatus();
   const [updatingId, setUpdatingId] = useState<number | null>(null);

@@ -1,0 +1,50 @@
+Perform a final refinement, verification, and quality assurance pass on the entire HireSphere project.
+
+Do NOT rebuild the application or change the existing architecture. The frontend, backend, database, authentication, and dashboards already exist and should be preserved.
+
+Tasks:
+
+1. Increase the navbar logo size and improve visibility while keeping it responsive.
+2. Remove any unnecessary text beside the logo.
+3. Improve the homepage hero section content and overall visual polish.
+4. Add or improve:
+
+   * How HireSphere Works section
+   * Trusted Companies section
+   * Testimonials/Success Stories section
+5. Improve recruiter dashboard empty states and user guidance.
+6. Improve job seeker dashboard feedback and profile completion logic.
+7. Ensure resume upload supports PDF files properly.
+8. Verify all navigation links and routes.
+9. Fix any remaining 404 errors.
+10. Fix any remaining UI, styling, responsiveness, accessibility, or consistency issues.
+11. Remove placeholder content and ensure professional wording throughout the application.
+12. Verify frontend, backend, and database integrations are functioning correctly.
+13. Verify recruiter, job seeker, and administrator workflows work end-to-end.
+14. Verify notifications, analytics, file uploads, and role-based access control.
+15. Perform a complete bug audit and fix any remaining issues.
+
+After completing all corrections, generate a complete implementation audit report containing:
+
+* Project Overview
+* System Architecture
+* Frontend Folder Structure
+* Backend Folder Structure
+* Database Schema
+* User Roles
+* Authentication Flow
+* Route Inventory
+* API Endpoint Inventory
+* File Upload System
+* Notification System
+* Recruiter Workflow
+* Job Seeker Workflow
+* Administrator Workflow
+* Security Features
+* Analytics Features
+* Deployment Configuration
+* Bugs Fixed
+* Remaining Issues (if any)
+* Overall Completion Percentage
+
+Do not make unnecessary architectural changes. Focus only on polishing, verification, bug fixing, consistency, and generating the final audit report so that HireSphere is production-ready and suitable for final-year B.Eng project demonstration and defense.
